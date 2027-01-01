@@ -1,0 +1,21 @@
+name: Crear video animado
+
+on:
+  workflow_dispatch:
+    inputs:
+      descripcion:
+        description: "Descripción del video animado"
+        required: true
+        type: string
+
+jobs:
+  crear-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar video animado
+        run: |
+          echo "Generando video con: ${{ inputs.descripcion }}"
+          # Aquí va el comando o script que genera tu video
