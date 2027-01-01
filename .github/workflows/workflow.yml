@@ -1,15 +1,15 @@
-name: Crear video animado
+name: Crear Video Animado
 
 on:
   workflow_dispatch:
     inputs:
-      descripcion:
+      description:
         description: "Descripción del video animado"
         required: false
         type: string
 
 jobs:
-  crear-video:
+  crear_video:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código del repositorio
@@ -29,4 +29,3 @@ jobs:
         with:
           name: video-animado
           path: video.mp4
-
