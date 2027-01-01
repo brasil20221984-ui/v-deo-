@@ -5,7 +5,7 @@ on:
     inputs:
       descripcion:
         description: "Descripción del video animado"
-        required: true
+        required: false
         type: string
 
 jobs:
@@ -15,7 +15,18 @@ jobs:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
 
-      - name: Generar video animado
+      - name: Instalar FFmpeg
         run: |
-          echo "Generando video con: ${{ inputs.descripcion }}"
-          # Aquí va el comando o script que genera tu video
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generar video con FFmpeg
+        run: |
+          ffmpeg -y -f lavfi -i color=c=blue:s=1280x720:d=60 -c:v libx264 -pix_fmt yuv420p video.mp4
+
+      - name: Guardar video generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-animado
+          path: video.mp4
+
